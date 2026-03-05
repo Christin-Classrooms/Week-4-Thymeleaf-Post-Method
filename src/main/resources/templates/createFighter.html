@@ -1,0 +1,35 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <title>Register</title>
+    <link rel="stylesheet" th:href="@{/styles.css}" />
+  </head>
+  <body>
+    <div class="app-container">
+      <form
+        th:action="@{/register}"
+        th:object="${fighter}"
+        method="post"
+        class="players-card"
+      >
+        <h1>Register Fighter</h1>
+        <input type="text" th:field="*{name}" placeholder="Name" />
+        <p th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+
+        <input type="number" th:field="*{health}" placeholder="Health" />
+        <p th:if="${#fields.hasErrors('health')}" th:errors="*{health}"></p>
+
+        <input type="number" th:field="*{damage}" placeholder="Damage" />
+        <p th:if="${#fields.hasErrors('damage')}" th:errors="*{damage}"></p>
+
+        <input type="text" th:field="*{resistance}" placeholder="Resistance" />
+        <p
+          th:if="${#fields.hasErrors('resistance')}"
+          th:errors="*{resistance}"
+        ></p>
+
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+  </body>
+</html>

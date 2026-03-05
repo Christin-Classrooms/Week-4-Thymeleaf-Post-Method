@@ -1,0 +1,30 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <title>Fighter Pool</title>
+    <link rel="stylesheet" th:href="@{/styles.css}" />
+  </head>
+  <body>
+    <div class="app-container">
+      <table class="players-card">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Health</th>
+            <th>Damage</th>
+            <th>Resistance</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="f : ${fighters}">
+            <td th:text="${f.name}"></td>
+            <td th:text="${f.health}"></td>
+            <td th:text="${f.damage}"></td>
+            <td th:text="${f.resistance}"></td>
+          </tr>
+        </tbody>
+      </table>
+      <a th:href="@{/register}">Add Another Fighter</a>
+    </div>
+  </body>
+</html>
